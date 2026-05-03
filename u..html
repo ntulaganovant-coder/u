@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="/download.webp" type="image/x-icon">
+    <title>U! a new lang</title>
+    <style>
+        body {
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+    .parent {
+        width: 500px;
+        height: 500px;
+        border: 5px solid black;
+        background-color: rgb(97, 97, 97);
+        color: white;
+    }
+    iframe {
+        width: 1200px;
+        height: 1000px;
+    }
+    </style>
+</head>
+<body>
+<center>
+    <img src="/download.webp" alt="">
+</center>
+<h1>this is u!</h1>
+<p>U Programming Language <br>
+Version 2.0 <br>
+Your own simple programming language <br>
+Introduction <br>
+U is a beginner-friendly programming language that uses simple English-like keywords instead of complex symbols.
+It is inspired by C and JavaScript. <br>
+
+How to Run U Programs <br>
+Bashu game.u <br>
+or <br>
+Bashnode u.js game.u <br>
+
+U Language Syntax <br>
+KeywordMeaningExampletextprintPrint to screentextprint "Hello World"int / floatDeclare variableint age = 20functionCreate functionfunction myfunc openparent ... codeendifConditionif x > 10 openparent ... codeendelseElse blockelse openparent ... codeendwhileLoopwhile x < 10 openparent ... codeendreturnReturn valuereturn x + 5openparentStart of block ({)openparentcodeendEnd of block (})codeend <br>
+Example Programs <br>
+1. Hello World <br>
+utextprint "Hello World! This is U Language" <br>
+2. Variables & Math  <br>
+uint a = 15 <br>
+int b = 25 <br>
+textprint a + b <br>
+3. Function <br>
+ufunction add openparent <br>
+    return 10 + 20 <br>
+codeend <br>
+
+textprint add() <br>
+4. If-Else <br>
+uint age = 18 <br>
+
+if age >= 18 openparent <br>
+    textprint "You are an adult" <br>
+codeend else openparent <br>
+    textprint "You are young" <br>
+codeend <br>
+
+Features <br>
+
+Simple English keywords <br>
+C-style data types (int, float, etc.) <br>
+Functions <br>
+If / Else <br>
+While loops <br>
+Easy to learn <br>
+
+
+Created by: <br>
+Omar <br>
+Made with ❤️ using Node.js <br>
+
+Would you like me to add more sections to this info file? For example: <br>
+
+More examples <br>
+List of all keywords <br>
+Future plans for U <br>
+How to contribute <br>
+
+Just say what you want to add. <br>
+You can copy the text above and save it as README.md in your U folder.</p> <br>
+
+<p>how to do it?</p> <br>
+
+<p>first copy and paste this:</p> <br><br>
+
+<div class="parent">
+    <p>u.js</p>
+<code>
+    #!/usr/bin/env node
+
+const fs = require('fs');
+const path = require('path');
+
+const filename = process.argv[2];
+
+if (!filename) {
+    console.log("U Language v2");
+    console.log("Usage:   u <program.u>");
+    console.log("Example: u game.u");
+    process.exit(0);
+}
+
+if (!filename.endsWith('.u')) {
+    console.log("Error: Please use a .u file");
+    process.exit(1);
+}
+
+try {
+    const uCode = fs.readFileSync(filename, 'utf8');
+    
+    console.log(`\n🚀 Running ${filename} ...\n`);
+
+    let jsCode = uCode
+        // Variables & Types
+        .replace(/\b(int|float|double|char|long|short|void)\s+(\w+)\s*=\s*(.+)/g, 'let $2 = $3')
+        .replace(/\b(int|float|double|char|long|short|void)\s+(\w+)/g, 'let $2 = 0')
+        
+        // Print
+        .replace(/\btextprint\s+"([^"]*)"/g, 'console.log("$1")')
+        .replace(/\btextprint\s+(.+)/g, 'console.log($1)')
+        
+        // Functions
+        .replace(/\bfunction\s+(\w+)\s+openparent/g, 'function $1() {')
+        .replace(/\breturn\s+(.+)/g, 'return $1')
+        
+        // Control Flow
+        .replace(/\bif\s+(.+)\s+openparent/g, 'if ($1) {')
+        .replace(/\belse\s+openparent/g, '} else {')
+        .replace(/\bwhile\s+(.+)\s+openparent/g, 'while ($1) {')
+        .replace(/\bcodeend\b/g, '}')
+        .replace(/\bopenparent\b/g, '{');
+
+    eval(jsCode);
+    
+    console.log(`\n✅ ${filename} finished successfully.`);
+
+} catch (err) {
+    console.error("❌ Error:", err.message);
+}
+</code>
+</div>
+
+<h1>next write this code to bash if node js installed:</h1>
+<code>node u.js game.u</code>
+
+<center><h1>the full code</h1> <br> <iframe src="/u..html - tau - Visual Studio Code 2026-05-03 09-11-55.mp4" frameborder="0"></iframe></center>
+
+</body>
+</html>
